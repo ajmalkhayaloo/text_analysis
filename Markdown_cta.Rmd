@@ -1,0 +1,60 @@
+---
+title: "Computational Text Analysis W/S 2026"
+author: "M. Ajmal K. Masood"
+date: "2026-10-17"
+output:
+  html_document:
+    df_print: paged
+---
+
+
+```{r setup, include=FALSE, message=FALSE,warning=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+
+```{r message=FALSE, warning=FALSE}
+library(rvest)
+library(dplyr)
+library(stringr)
+library(readr)
+library(purrr)
+```
+
+
+# starting with scraping the url of white-house
+
+```{r text_analysis, warning=FALSE, message=T}
+
+url <- "https://www.whitehouse.gov/news/page/1/"
+
+
+message("reading the headlines")
+
+url %>%
+  read_html() %>%
+  html_nodes("main li h2 a") %>%
+  html_text()
+
+```
+
+## Scraping the dates of the news reported from the url white-house
+
+```{r}
+message("reading the dates")
+url %>%
+  read_html() %>%
+  html_nodes("time") %>%
+  html_text2()
+```
+## scraping the category of news reports from the url white-house
+
+```{r}
+message("Reading the category of news reports")
+url %>%
+  read_html() %>%
+  html_nodes(".taxonomy-category.wp-block-post-terms") %>%
+  html_text2()
+
+```
+  
